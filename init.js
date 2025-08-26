@@ -24,9 +24,16 @@ const client = new Client({
 });
 
 client.connect();
-client.end();
 
 function createUser(uname, email, upassword) {
   const sql = "INSERT INTO user_data(uname, email, upassword) VALUES('" + uname + "', '" + email + "', '" + upassword + "');";
   console.log(sql);
+  client.query(sql, (err, res) => {
+    if (err) {
+      console.error(err);
+      return;
+    }
+    console.log(res);
+    client.end();
+  });
 }
